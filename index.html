@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101522">
+<meta name="description" content="An interactive JavaScript, JSON and Minecraft Bedrock creator academy.">
+<title>CodeQuest Academy 2.0 — Creator Studio</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#141c2e;--panel2:#1b2740;--line:#2a3854;--text:#eef3ff;--muted:#9aa9c4;--blue:#69a7ff;--mint:#62e6bd;--gold:#ffc96b;--pink:#ff85b7;--radius:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#1c3152 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}.app{max-width:1180px;margin:auto;padding:16px 16px 145px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 20px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:19px;letter-spacing:-.5px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#6da8ff,#6ce8c1);display:grid;place-items:center;color:#091322;font-weight:900;font-size:19px}.header-right{display:flex;align-items:center;gap:8px}.pill{border:1px solid var(--line);background:#172239;border-radius:999px;padding:8px 12px;font-size:12px;color:var(--muted)}
+.hero{background:linear-gradient(120deg,#182e4b,#172b3b 58%,#203b42);border:1px solid #35516b;border-radius:26px;padding:24px;position:relative;overflow:hidden}.hero:after{content:"{ }";position:absolute;right:20px;top:6px;font-size:100px;font-weight:900;color:#ffffff0b;pointer-events:none}.eyebrow{color:var(--mint);font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}.hero h1{font-size:clamp(27px,6vw,44px);line-height:1.08;margin:8px 0 10px;max-width:620px;letter-spacing:-1.4px}.hero p{color:#c0d0e2;max-width:570px;margin:0 0 18px}.btn{border:0;border-radius:13px;padding:11px 16px;font-weight:750;background:var(--mint);color:#08221c;box-shadow:0 5px 18px #0002}.btn.secondary{background:#253550;color:var(--text);border:1px solid var(--line);box-shadow:none}.btn.blue{background:var(--blue);color:#08182b}.btn.small{padding:8px 12px;font-size:13px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:26px 0 12px}.section-head h2{font-size:20px;margin:0;letter-spacing:-.5px}.muted{color:var(--muted)}.tiny{font-size:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.stat,.card{background:linear-gradient(145deg,#172238,#121a2b);border:1px solid var(--line);border-radius:18px;padding:15px}.stat strong{display:block;font-size:22px}.stat span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.track{display:flex;gap:12px;align-items:center}.track-icon{width:48px;height:48px;flex:0 0 48px;border-radius:15px;display:grid;place-items:center;font-size:22px;background:#233958}.track h3,.card h3{margin:0 0 4px;font-size:16px}.track p,.card p{margin:0;color:var(--muted);font-size:12px}.progress{height:7px;background:#26344b;border-radius:20px;overflow:hidden;margin-top:11px}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--mint));border-radius:20px;width:0}
+.lesson-list{display:grid;gap:9px}.lesson{display:flex;align-items:center;gap:12px;padding:13px;background:#141e31;border:1px solid var(--line);border-radius:15px;text-align:left;width:100%}.lesson:active,.btn:active{transform:scale(.985)}.lesson-num{width:34px;height:34px;display:grid;place-items:center;background:#243550;border-radius:11px;color:var(--blue);font-weight:800;flex:none}.lesson.done .lesson-num{background:#164b42;color:var(--mint)}.lesson-info{flex:1;min-width:0}.lesson-info strong{display:block;font-size:14px}.lesson-info small{color:var(--muted)}.lock{color:var(--muted)}
+nav.bottom{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#0d1423ed;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+.nav-inner{display:grid;grid-template-columns:repeat(4,1fr);width:min(820px,100%);gap:4px}.nav-btn{border:0;background:transparent;color:var(--muted);border-radius:12px;padding:6px 2px;font-size:10px;display:grid;justify-items:center;gap:2px}.nav-btn span{font-size:19px}.nav-btn.active{background:#1d2d43;color:var(--mint)}
+.page{display:none}.page.active{display:block}.back{margin:4px 0 15px}.lesson-content{max-width:820px;margin:auto}.lesson-content h1{font-size:29px;line-height:1.15;margin:10px 0}.lesson-content h2{font-size:19px;margin:22px 0 8px}.lesson-content p{color:#c5d0e2}.callout{background:#183c3b;border:1px solid #28665c;border-radius:15px;padding:14px;margin:14px 0}.code{background:#080e19;border:1px solid #2b3a53;border-radius:14px;padding:14px;overflow:auto;color:#bcebdc;font:13px/1.6 ui-monospace,monospace;white-space:pre-wrap}.quiz-option{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;border:1px solid var(--line);border-radius:12px;background:#172238}.quiz-option.correct{border-color:var(--mint);background:#12372f}.quiz-option.wrong{border-color:var(--pink);background:#3b2031}.feedback{min-height:24px;font-size:13px;color:var(--muted);margin:8px 0}
+.editor{width:100%;min-height:190px;resize:vertical;background:#080e19;color:#c9f4df;border:1px solid #33435d;border-radius:14px;padding:14px;font:13px/1.6 ui-monospace,monospace;tab-size:2}.output{background:#080e19;border:1px solid var(--line);border-radius:14px;min-height:60px;padding:12px;white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;color:#c7d8ef;overflow-wrap:anywhere}.tool-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tool-tab{padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:#172238;color:var(--muted)}.tool-tab.active{background:#244b4a;color:var(--mint);border-color:#34776a}.badge{display:inline-block;border-radius:99px;background:#263754;padding:4px 9px;font-size:11px;color:#c9dcff}.project{border:1px solid #4b4561;background:linear-gradient(130deg,#292744,#1c2940);border-radius:18px;padding:16px}.project h3{margin:6px 0}.project p{color:#c1bfd9;font-size:13px}.empty{text-align:center;padding:30px;color:var(--muted)}
+@media(min-width:760px){.app{padding:24px 28px 50px}.hero{padding:34px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lesson-list{grid-template-columns:repeat(2,minmax(0,1fr))}nav.bottom{position:sticky;top:0;bottom:auto;border:1px solid var(--line);border-radius:18px;margin:16px auto 20px;width:min(720px,100%);padding:6px}.nav-inner{width:100%}.nav-btn{font-size:12px}.nav-btn span{font-size:17px}}
+@media(max-width:420px){.app{padding:12px 12px 145px}.hero{padding:19px}.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:19px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">C</div><div>CodeQuest <span class="muted" style="font-weight:500">Academy</span></div></div><div class="header-right"><div class="pill">⚡ <b id="xpTop">0</b> XP</div><div class="pill">🔥 <b id="streakTop">0</b></div></div></header>
+
+<main>
+<section id="home" class="page active">
+ <div class="hero"><div class="eyebrow">Your coding adventure starts here</div><h1>Less reading.<br>More making.</h1><p>Learn JavaScript, JSON and Minecraft Bedrock add-on development by building, testing and experimenting. Welcome to Creator Studio 2.0.</p><button class="btn" onclick="startLearning()">▶ Continue learning</button> <button class="btn secondary" onclick="navigate('mcguide')">📘 Full Bedrock guide</button> <button class="btn secondary" onclick="navigate('entitylab')">🧍 Entity Lab</button></div>
+ <div class="stats">
+  <div class="stat"><strong id="xpStat">0</strong><span>TOTAL XP</span></div><div class="stat"><strong id="doneStat">0</strong><span>LESSONS DONE</span></div><div class="stat"><strong id="levelStat">1</strong><span>YOUR LEVEL</span></div>
+ </div>
+ <div class="section-head"><div><div class="eyebrow">Choose your path</div><h2>Learning tracks</h2></div><span class="tiny muted">Two skills, one journey</span></div>
+ <div class="grid">
+  <div class="card"><div class="track"><div class="track-icon">🟨</div><div><h3>JavaScript</h3><p>Make the web interactive</p></div></div><div class="progress"><span id="jsProgress"></span></div><p class="tiny" id="jsCount" style="margin-top:7px">0 / 12 lessons</p></div>
+  <div class="card"><div class="track"><div class="track-icon">🧩</div><div><h3>JSON</h3><p>Understand structured data</p></div></div><div class="progress"><span id="jsonProgress"></span></div><p class="tiny" id="jsonCount" style="margin-top:7px">0 / 6 lessons</p></div>
+ </div>
+ <div class="section-head"><h2>Pick up where you left off</h2><button class="btn secondary small" onclick="navigate('learn')">All lessons →</button></div>
+ <div id="continueCard" class="card"></div>
+ <div class="section-head"><h2>Today's mini quest</h2><span class="badge">+30 XP</span></div>
+ <div class="project"><span class="eyebrow">5-minute challenge</span><h3>🛠 Make a tiny profile</h3><p>Create a JavaScript object with your display name, favourite language, and a list of skills. Then print it in the playground.</p><button class="btn small" onclick="navigate('play')">Open playground</button></div>
+</section>
+
+<section id="learn" class="page">
+ <div class="section-head"><div><div class="eyebrow">The skill tree</div><h2>Explore lessons</h2></div><span class="badge">18 lessons</span></div>
+ <div class="tool-tabs"><button class="tool-tab active" onclick="filterLessons('all',this)">All</button><button class="tool-tab" onclick="filterLessons('js',this)">JavaScript</button><button class="tool-tab" onclick="filterLessons('json',this)">JSON</button></div>
+ <div id="lessonList" class="lesson-list"></div>
+</section>
+
+<section id="lesson" class="page">
+ <button class="btn secondary small back" onclick="navigate('learn')">← Back to lessons</button>
+ <div id="lessonBody" class="lesson-content"></div>
+</section>
+
+<section id="play" class="page">
+ <div class="section-head"><div><div class="eyebrow">Your coding lab</div><h2>Playground</h2></div><span class="badge">Experiment freely</span></div>
+ <p class="muted">Try code, change it, break it, fix it. That's how developers learn.</p>
+ <div class="tool-tabs"><button class="tool-tab active" onclick="showPlayTab('js',this)">JavaScript runner</button><button class="tool-tab" onclick="showPlayTab('json',this)">JSON tester</button></div>
+ <div id="jsLab"><label for="jsEditor" class="tiny muted">JAVASCRIPT CODE</label><textarea id="jsEditor" class="editor" spellcheck="false">const name = "Coder";
+const level = 1;
+
+console.log("Hello, " + name + "!");
+console.log("You are level", level);</textarea><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0"><button class="btn" onclick="runJS()">▶ Run code</button><button class="btn secondary" onclick="resetJS()">Reset</button><label class="tiny muted">TIME LIMIT <select id="runtimeLimit" style="background:#172238;color:inherit;border:1px solid #33435d;border-radius:8px;padding:7px"><option value="5">5 sec</option><option value="15" selected>15 sec</option><option value="30">30 sec</option></select></label></div><div class="tiny muted">WORKER OUTPUT · DOM access is disabled here</div><div id="jsOutput" class="output">Your output will appear here.</div></div>
+ <div id="jsonLab" style="display:none"><label for="jsonEditor" class="tiny muted">JSON DATA</label><textarea id="jsonEditor" class="editor" spellcheck="false">{
+  "player": "Coder",
+  "level": 1,
+  "skills": ["JavaScript", "JSON"],
+  "isLearning": true
+}</textarea><div style="display:flex;gap:8px;margin:10px 0"><button class="btn blue" onclick="checkJSON()">✓ Validate JSON</button><button class="btn secondary" onclick="formatJSON()">Format</button></div><div id="jsonOutput" class="output">Your JSON check will appear here.</div></div>
+ <div class="callout"><b>💡 Bigger experiments:</b> The runner now uses a separate Web Worker, supports async/await and has a selectable 5–30 second time limit. It is still a browser JavaScript sandbox, not Minecraft's Script API runtime. Very large projects are better split into modules.</div>
+</section>
+
+<section id="quests" class="page">
+ <div class="section-head"><div><div class="eyebrow">Learn by building</div><h2>Projects & quests</h2></div></div>
+ <div class="lesson-list">
+  <div class="project"><span class="badge">Beginner · JavaScript</span><h3>🎲 Number guessing game</h3><p>Use variables, conditions, and random numbers to build a tiny game.</p><button class="btn small" onclick="openProject('guess')">Start quest</button></div>
+  <div class="project"><span class="badge">Beginner · JSON</span><h3>🪪 Player profile card</h3><p>Design a JSON profile, validate it, and understand every value.</p><button class="btn small" onclick="openProject('profile')">Start quest</button></div>
+  <div class="project"><span class="badge">Intermediate · JavaScript</span><h3>✅ Task tracker</h3><p>Practice arrays, objects, functions, and DOM events.</p><button class="btn small" onclick="openProject('tasks')">Start quest</button></div>
+  <div class="project"><span class="badge">Intermediate · JSON</span><h3>📦 Add-on manifest explorer</h3><p>Learn how structured JSON describes an app or game add-on.</p><button class="btn small" onclick="openProject('manifest')">Start quest</button></div>
+ </div>
+ <div id="projectDetail" class="card" style="margin-top:14px;display:none"></div>
+</section>
+
+<section id="bedrock" class="page">
+ <div class="section-head"><div><div class="eyebrow">Creator workshop</div><h2>⛏ Minecraft Bedrock development</h2></div><span class="badge">JSON + JavaScript</span></div>
+ <p class="muted">Learn how add-ons are structured, how JSON defines game content, and how JavaScript Script API code adds behaviour inside a world. These are separate systems that work together.</p>
+ <div class="callout"><b>Important distinction:</b> Bedrock add-on JSON is configuration/data consumed by Minecraft. Bedrock Script API JavaScript runs inside Minecraft's scripting runtime—not in this app's browser playground. You can edit examples here, but test scripts in a Minecraft world with a compatible behavior pack.</div>
+ <div class="tool-tabs"><button class="tool-tab active" onclick="showBedrockTab('json',this)">📦 Add-on JSON</button><button class="tool-tab" onclick="showBedrockTab('script',this)">⚡ Script API</button><button class="tool-tab" onclick="showBedrockTab('workflow',this)">🧰 Workflow</button></div>
+ <div id="bedrock-json">
+  <h2>Track A — JSON add-on development</h2>
+  <p class="muted">Start with pack structure, then learn the files Minecraft reads.</p>
+  <details class="card" open><summary><b>1. Understand the two pack types</b></summary><p><b>Behavior Pack (BP):</b> gameplay logic and data such as entities, loot tables, recipes, functions, and scripts.</p><p><b>Resource Pack (RP):</b> visual/audio assets and client-side definitions such as textures, models, render controllers, and particle visuals.</p><div class="code">MyAddon/
+├── behavior_pack/
+│   ├── manifest.json
+│   ├── entities/
+│   ├── scripts/
+│   └── loot_tables/
+└── resource_pack/
+    ├── manifest.json
+    ├── textures/
+    ├── models/
+    └── particles/</div></details>
+  <details class="card"><summary><b>2. Read a manifest.json</b></summary><p>A manifest identifies a pack. Header and module UUIDs must be unique. Versions are arrays of three numbers. A BP can declare a dependency on its matching RP.</p><div class="code" id="bpManifest">{
+  "format_version": 2,
+  "header": {
+    "name": "My First Behavior Pack",
+    "description": "A learning example",
+    "uuid": "REPLACE-WITH-A-UNIQUE-UUID",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 0]
+  },
+  "modules": [{
+    "type": "data",
+    "uuid": "REPLACE-WITH-ANOTHER-UNIQUE-UUID",
+    "version": [1, 0, 0]
+  }]
+}</div><button class="btn secondary small" onclick="copyCode('bpManifest')">Copy example</button><p class="tiny muted">Teaching template only: replace both UUID placeholders with real, distinct UUIDs and choose a minimum engine version supported by your target Minecraft release.</p></details>
+  <details class="card"><summary><b>3. Learn entity JSON anatomy</b></summary><p>Entity definitions commonly contain a format version, description, components, component groups, and events. Components are reusable pieces of behaviour; events can switch groups or trigger changes.</p><div class="code">{
+  "format_version": "1.20.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "learn:demo_mob",
+      "is_spawnable": true,
+      "is_summonable": true
+    },
+    "components": {
+      "minecraft:health": {
+        "value": 20,
+        "max": 20
+      }
+    }
+  }
+}</div><p class="tiny muted">Simplified teaching sample. Real entity definitions need the components and client-side resources required for the intended entity.</p></details>
+  <details class="card"><summary><b>4. Particle JSON: connect files to visuals</b></summary><p>Particle systems use JSON to describe emitters, components, curves, and the particle appearance. The texture is usually supplied by the resource pack's particle texture atlas. Learn one component at a time: emitter lifetime, rate, shape, particle lifetime, motion, and appearance.</p><div class="callout">Try this learning exercise: open a known working particle file, change only one property, reload the pack, and compare. Keep a backup so you can undo experiments.</div></details>
+  <details class="card"><summary><b>5. Valid JSON is not always valid Minecraft JSON</b></summary><p>JSON syntax checks commas, quotes, brackets, and value types. Minecraft also checks whether the file uses the correct schema, component names, format version, and supported values.</p><p>Use the Playground → JSON tester for syntax, then check the official Creator documentation and the in-game content log for schema/runtime errors.</p></details>
+  <div class="project" style="margin-top:12px"><span class="badge">Mini quest · JSON</span><h3>🧩 Manifest detective</h3><p>Find the <code>header</code>, <code>modules</code>, UUIDs, and version in the sample above. Then change the pack name and validate your JSON in the main playground.</p><button class="btn small" onclick="navigate('play');showPlayTab('json',document.querySelector('#play .tool-tab:nth-child(2)'))">Open JSON tester →</button></div>
+ </div>
+ <div id="bedrock-script" style="display:none">
+  <h2>Track B — JavaScript Script API</h2>
+  <p class="muted">This is JavaScript, but it runs in Minecraft's Bedrock scripting environment and uses Minecraft-provided modules.</p>
+  <details class="card" open><summary><b>1. Where scripts live</b></summary><div class="code">behavior_pack/
+├── manifest.json
+└── scripts/
+    └── main.js</div><p>The script module in the behavior pack manifest points to <code>scripts/main.js</code>. The manifest also declares the <code>@minecraft/server</code> dependency and the API version you intend to use.</p></details>
+  <details class="card"><summary><b>2. Add a script module to the manifest</b></summary><p>This is the relevant shape to add inside <code>modules</code> and <code>dependencies</code>. Keep your existing data module too.</p><div class="code" id="scriptManifest">{
+  "type": "script",
+  "language": "javascript",
+  "uuid": "REPLACE-WITH-A-NEW-UNIQUE-UUID",
+  "version": [1, 0, 0],
+  "entry": "scripts/main.js"
+}
+
+{
+  "module_name": "@minecraft/server",
+  "version": "2.0.0"
+}</div><button class="btn secondary small" onclick="copyCode('scriptManifest')">Copy example</button><p class="tiny muted">The API version shown is an example, not a universal recommendation. Pick a stable version supported by the Minecraft version you are targeting; preview APIs may require preview settings.</p></details>
+  <details class="card"><summary><b>3. Your first event script</b></summary><p>Subscribe to the player-spawn event and greet a player when they first join a world.</p><div class="code" id="firstScript">import { world } from "@minecraft/server";
+
+world.afterEvents.playerSpawn.subscribe((event) => {
+  if (event.initialSpawn) {
+    event.player.sendMessage("Welcome, creator!");
+  }
+});</div><button class="btn secondary small" onclick="copyCode('firstScript')">Copy script</button><p>This script uses the Script API, so it cannot run in the browser JavaScript playground. Put it in your behavior pack's entry file and test it in Minecraft.</p></details>
+  <details class="card"><summary><b>4. Learn the event-driven mindset</b></summary><p>Instead of constantly checking everything, subscribe to events such as a player joining or an entity being spawned. The event callback receives information about what happened. Read the current API reference before using an event or property.</p><div class="callout"><b>Practice:</b> First print a welcome message. Next, inspect the event object in the official docs. Only then add another action. Small changes make bugs easier to find.</div></details>
+  <details class="card"><summary><b>5. Debugging checklist</b></summary><ul><li>Is the behavior pack enabled in the world?</li><li>Does the script entry path match the actual filename?</li><li>Are the UUIDs unique and correctly formatted?</li><li>Does the dependency version match a stable API available in your game version?</li><li>Are imports and event names spelled exactly as documented?</li><li>Check the content log for script errors.</li></ul></details>
+  <div class="project" style="margin-top:12px"><span class="badge">Mini quest · Script API</span><h3>⚡ Welcome message mod</h3><p>Build a behavior pack that sends a welcome message on a player's first join. Then extend it with a second message for respawning players.</p><button class="btn small" onclick="copyCode('firstScript')">Copy starter script</button></div>
+ </div>
+ <div id="bedrock-workflow" style="display:none">
+  <h2>Track C — Build, test, repeat</h2>
+  <div class="card"><h3>Suggested development loop</h3><ol><li>Choose one small feature.</li><li>Find the matching official Creator documentation page.</li><li>Create the smallest possible pack structure.</li><li>Validate JSON syntax and inspect the schema.</li><li>Enable the pack in a test world.</li><li>Read content-log errors and change one thing at a time.</li><li>Export a backup before larger edits.</li></ol></div>
+  <div class="card" style="margin-top:10px"><h3>Official documentation</h3><p><a href="https://learn.microsoft.com/minecraft/creator/" target="_blank" rel="noopener">Minecraft Creator documentation ↗</a></p><p><a href="https://learn.microsoft.com/minecraft/creator/scriptapi/" target="_blank" rel="noopener">Bedrock Script API reference ↗</a></p><p><a href="https://learn.microsoft.com/minecraft/creator/documents/manifestreference/" target="_blank" rel="noopener">Pack manifest reference ↗</a></p></div>
+  <div class="callout"><b>Version note:</b> Bedrock's JSON formats and Script API evolve. Before copying a sample, check that its format and API version match your installed Minecraft version. Stable and preview APIs are not interchangeable.</div>
+  <div class="card"><h3>Creator's progress checklist</h3><label><input type="checkbox"> I can explain BP vs RP.</label><br><label><input type="checkbox"> I can read a manifest and identify UUIDs.</label><br><label><input type="checkbox"> I can inspect an entity or particle JSON file.</label><br><label><input type="checkbox"> I can add a script module and API dependency.</label><br><label><input type="checkbox"> I can test a script in a world and read errors.</label></div>
+ </div>
+</section>
+
+
+<section id="mcguide" class="page">
+ <div class="section-head"><div><div class="eyebrow">From zero to add-on creator</div><h2>📘 Minecraft Bedrock: complete guide</h2></div><span class="badge">13 guided stages</span></div>
+ <p class="muted">Follow the stages in order. Each stage explains what to create, where it goes, how to test it, and what to do when it fails. This is a practical learning route, not just a glossary.</p>
+ <div class="callout"><b>Before starting:</b> Minecraft Bedrock add-ons use two main pack types. Behavior Packs define gameplay and data; Resource Packs define client-side visuals and sounds. JSON files must match Minecraft's supported schema and format versions. The Script API is a separate JavaScript runtime inside Minecraft.</div>
+ <div class="card"><b>Your add-on journey</b><div class="progress"><span id="guideProgress" style="width:0%"></span></div><p class="tiny muted" id="guideProgressText">0 / 13 stages checked</p></div>
+ <details class="card" open><summary><b>Stage 1 — Prepare your workspace</b></summary><p>Use a code editor that can create folders and plain-text files. Keep one clean project folder and a separate test world. On Android, use a file manager and a text editor that can save exact filenames and UTF-8 text.</p><div class="code">MyFirstAddon/
+├── behavior_pack/
+│   ├── manifest.json
+│   ├── entities/
+│   └── scripts/
+└── resource_pack/
+    ├── manifest.json
+    ├── entity/
+    ├── models/entity/
+    ├── textures/entity/
+    ├── render_controllers/
+    └── animations/</div><p>Keep backups before changing a working pack. Do not put the behavior pack's files inside the resource pack or vice versa.</p><label><input class="guide-check" type="checkbox" data-stage="1"> I created a project folder and understand BP/RP separation.</label></details>
+ <details class="card"><summary><b>Stage 2 — Understand the manifest</b></summary><p>Each pack needs a <code>manifest.json</code>. The header identifies the pack; each module describes what the pack provides. Use unique UUIDs for the header and every module. Never reuse the same UUID for two different packs.</p><div class="code">{
+  "format_version": 2,
+  "header": {
+    "name": "My Behavior Pack",
+    "description": "My first add-on",
+    "uuid": "GENERATE-A-UNIQUE-UUID",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 0]
+  },
+  "modules": [{
+    "type": "data",
+    "uuid": "GENERATE-ANOTHER-UUID",
+    "version": [1, 0, 0]
+  }]
+}</div><p>For a resource pack, the module type is <code>resources</code>. A script module uses <code>type: script</code>, <code>language: javascript</code>, and an entry path. The minimum engine version above is only an example; select one supported by your target game.</p><label><input class="guide-check" type="checkbox" data-stage="2"> I can explain header, modules, version arrays, and UUIDs.</label></details>
+ <details class="card"><summary><b>Stage 3 — Create a behavior pack entity</b></summary><p>Create <code>behavior_pack/entities/demo_mob.json</code>. Start with a small entity and add one component at a time. Components such as health, movement, physics and navigation define different parts of gameplay.</p><div class="code">{
+  "format_version": "1.20.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "learn:demo_mob",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "components": {
+      "minecraft:health": { "value": 20, "max": 20 },
+      "minecraft:movement": { "value": 0.25 },
+      "minecraft:physics": { "has_gravity": true, "has_collision": true }
+    }
+  }
+}</div><p>This is a teaching starter, not a complete custom mob. A production entity generally needs additional components, navigation, goals, and a matching client entity in its resource pack.</p><label><input class="guide-check" type="checkbox" data-stage="3"> I created an entity JSON and can identify its identifier and components.</label></details>
+ <details class="card"><summary><b>Stage 4 — Add movement and AI goals</b></summary><p>Movement speed alone does not give a mob a complete AI. Goals/behaviors describe what it tries to do, while navigation and movement components help it move. Add one goal at a time and verify the component's requirements in the current Creator docs.</p><div class="code">"minecraft:behavior.random_stroll": {
+  "priority": 6,
+  "speed_multiplier": 1.0
+}</div><p>Component names, required companion components, and parameter names are schema-specific. Do not assume that a syntactically valid JSON key is a valid Minecraft component.</p><label><input class="guide-check" type="checkbox" data-stage="4"> I understand the difference between movement and an AI goal.</label></details>
+ <details class="card"><summary><b>Stage 5 — Link the resource pack client entity</b></summary><p>Create <code>resource_pack/entity/demo_mob.entity.json</code>. The client entity tells Minecraft which geometry, texture, material, render controller, and animations to use for the visible mob.</p><div class="code">{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "learn:demo_mob",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/demo_mob" },
+      "geometry": { "default": "geometry.demo_mob" },
+      "render_controllers": ["controller.render.default"]
+    }
+  }
+}</div><p>The identifier must match the behavior pack entity. The geometry and texture references must point to real resources in the resource pack.</p><label><input class="guide-check" type="checkbox" data-stage="5"> I linked the client entity to the same identifier.</label></details>
+ <details class="card"><summary><b>Stage 6 — Build geometry and textures</b></summary><p>Create a geometry model using Blockbench or another compatible workflow. Export it in the Bedrock geometry format, place it under <code>models/entity/</code>, and place its texture under <code>textures/entity/</code>. The geometry identifier must match the client entity's geometry reference.</p><p>Check texture dimensions, UV mapping, model bone names, and file paths. A missing texture can make a correctly spawned entity look broken or invisible.</p><label><input class="guide-check" type="checkbox" data-stage="6"> I know where geometry and texture files belong.</label></details>
+ <details class="card"><summary><b>Stage 7 — Add render controllers</b></summary><p>Render controllers choose how an entity is rendered, including geometry, materials, and textures. They are referenced from the client entity definition. Keep the first controller simple, then add variants only after the basic model renders.</p><div class="code">"render_controllers": [
+  "controller.render.demo_mob"
+]</div><p>The controller name must be defined in a file under <code>render_controllers/</code>. Check the official examples for the correct render-controller format and Molang expressions.</p><label><input class="guide-check" type="checkbox" data-stage="7"> I understand how the client entity references a render controller.</label></details>
+ <details class="card"><summary><b>Stage 8 — Create animations and animation controllers</b></summary><p>Animations describe bone transforms over time. Animation controllers are state machines that choose which animations play and when to transition between states, such as idle, walking, or attacking.</p><div class="code">"animation_controllers": {
+  "controller.animation.demo_mob.move": {
+    "states": {
+      "default": {
+        "animations": ["idle"],
+        "transitions": [{ "walk": "query.modified_move_speed > 0.1" }]
+      },
+      "walk": {
+        "animations": ["walk"],
+        "transitions": [{ "default": "query.modified_move_speed <= 0.1" }]
+      }
+    }
+  }
+}</div><p>This illustrates the state-machine idea. The animation aliases and controller references must also be registered in the client entity. Use the official format version and Molang query names for your target release.</p><label><input class="guide-check" type="checkbox" data-stage="8"> I can describe an animation and a state transition.</label></details>
+ <details class="card"><summary><b>Stage 9 — Create particle effects</b></summary><p>Particle JSON defines an emitter, emission rate/shape, particle lifetime, motion, and appearance. The particle texture is supplied by the resource pack. Start with a tiny effect and tune one setting at a time.</p><p>Check the particle file's format version, texture atlas entry, identifier, and the component or event that triggers it. Use the in-game content log to find unresolved particle identifiers.</p><label><input class="guide-check" type="checkbox" data-stage="9"> I know the main parts of a particle system.</label></details>
+ <details class="card"><summary><b>Stage 10 — Add JavaScript Script API</b></summary><p>Scripts live in the behavior pack and run inside Minecraft. A script module in the manifest declares the entry file and a dependency on a supported <code>@minecraft/server</code> version.</p><div class="code">import { world } from "@minecraft/server";
+
+world.afterEvents.playerSpawn.subscribe((event) => {
+  if (event.initialSpawn) {
+    event.player.sendMessage("Welcome, add-on creator!");
+  }
+});</div><p>This example is for Minecraft's Script API environment, not a normal browser. Check the stable API version available for your exact game release. Preview-only APIs should be treated separately.</p><label><input class="guide-check" type="checkbox" data-stage="10"> I understand that Script API code must run inside Minecraft.</label></details>
+ <details class="card"><summary><b>Stage 11 — Test in a clean world</b></summary><ol><li>Install/enable the resource pack and behavior pack.</li><li>Make sure the BP dependency points to the correct RP UUID and version when required.</li><li>Activate the packs in a disposable test world.</li><li>Use the correct summon identifier or spawn egg.</li><li>Test one feature at a time: spawn, movement, visuals, animation, then script.</li><li>After a change, reload/reopen the world as needed.</li></ol><label><input class="guide-check" type="checkbox" data-stage="11"> I tested my pack in a separate test world.</label></details>
+ <details class="card"><summary><b>Stage 12 — Debug, package, and share</b></summary><p>When something fails, classify the error first:</p><ul><li><b>JSON syntax:</b> missing comma, quote, bracket, or invalid value.</li><li><b>Schema:</b> unknown component, wrong property, unsupported format version.</li><li><b>Resource link:</b> wrong identifier, geometry, texture, animation, or file path.</li><li><b>Script runtime:</b> wrong module dependency, import, event, or API version.</li></ul><p>Keep the content log enabled, change one thing at a time, and compare against a known working example. When the pack is stable, package the behavior/resource packs using the appropriate Minecraft import format and retain your editable source folders.</p><label><input class="guide-check" type="checkbox" data-stage="12"> I can use logs and isolate a problem systematically.</label></details>
+ <details class="card"><summary><b>Stage 13 — Expand beyond entities</b></summary><p>Once your first entity works, explore other content types. Items and blocks are defined through their own JSON schemas; recipes describe crafting; loot tables describe drops; functions are command text files; and attachables/client-side definitions connect visual equipment and held items.</p><div class="code">behavior_pack/
+├── items/
+├── blocks/
+├── recipes/
+├── loot_tables/
+└── functions/
+    └── setup.mcfunction</div><p>Do not copy an entity component into an item or block file. Each content type has its own schema and format version. Start from the official sample for that specific content type, then change one property and test.</p><label><input class="guide-check" type="checkbox" data-stage="13"> I know where to look when building items, blocks, recipes, loot tables, or functions.</label></details>
+ <div class="card"><h3>Official references</h3><p><a href="https://learn.microsoft.com/minecraft/creator/" target="_blank" rel="noopener">Minecraft Creator documentation</a></p><p><a href="https://learn.microsoft.com/minecraft/creator/scriptapi/" target="_blank" rel="noopener">Bedrock Script API reference</a></p><p><a href="https://learn.microsoft.com/minecraft/creator/documents/manifestreference/" target="_blank" rel="noopener">Manifest reference</a></p></div>
+</section>
+
+<section id="entitylab" class="page">
+ <div class="section-head"><div><div class="eyebrow">Live JSON + 3D preview</div><h2>🧍 Entity behavior lab</h2></div><span class="badge">Simulator</span></div>
+ <div class="callout"><b>What this does:</b> Edit a Minecraft-style entity JSON definition and see selected properties affect a live 3D character. This is an educational simulator, not Minecraft's engine: AI goals are approximated, and it cannot load arbitrary Bedrock components, geometry, Molang, or Script API code.</div>
+ <div class="card" style="padding:10px"><div id="entityCanvas" style="height:300px;min-height:240px;border-radius:14px;overflow:hidden;background:linear-gradient(#182b43,#111b2a);position:relative"><div id="entityCanvasFallback" class="muted" style="padding:25px">Loading 3D preview…</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn small" onclick="entityAction('walk')">🚶 Walk</button><button class="btn secondary small" onclick="entityAction('jump')">⬆ Jump</button><button class="btn secondary small" onclick="entityAction('follow')">🧭 Follow target</button><button class="btn secondary small" onclick="entityAction('reset')">↺ Reset</button></div><div class="grid" style="margin-top:10px"><div class="stat"><strong id="entityHealth">20 / 20</strong><span>HEALTH</span></div><div class="stat"><strong id="entitySpeed">0.25</strong><span>MOVEMENT</span></div><div class="stat"><strong id="entityAI">Wander</strong><span>SIMULATED AI</span></div></div></div>
+ <div class="section-head"><div><div class="eyebrow">Edit the definition</div><h2>Entity JSON editor</h2></div><button class="btn secondary small" onclick="resetEntityJSON()">Reset sample</button></div>
+ <textarea id="entityJSON" class="editor" style="min-height:320px" spellcheck="false">{
+  "format_version": "1.20.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "learn:demo_mob",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "components": {
+      "minecraft:health": { "value": 20, "max": 20 },
+      "minecraft:movement": { "value": 0.25 },
+      "minecraft:physics": { "has_gravity": true, "has_collision": true },
+      "minecraft:scale": { "value": 1.0 },
+      "minecraft:jump.static": { "jump_power": 0.42 },
+      "minecraft:behavior.random_stroll": { "priority": 6, "speed_multiplier": 1.0 }
+    }
+  }
+}</textarea>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button class="btn" onclick="applyEntityJSON()">▶ Apply JSON</button><button class="btn secondary" onclick="validateEntityJSON()">✓ Validate syntax</button></div><div id="entityOutput" class="output">Edit a value and tap Apply JSON. The preview will update.</div>
+ <div class="callout"><b>Try these experiments:</b> Change <code>minecraft:movement.value</code> to 0.6; change <code>minecraft:scale.value</code> to 1.5; set <code>has_gravity</code> to false; change health to 40; remove <code>minecraft:behavior.random_stroll</code> to make the simulated mob idle.</div>
+</section>
+
+<section id="profile" class="page">
+ <div class="section-head"><div><div class="eyebrow">Your progress</div><h2>Player profile</h2></div></div>
+ <div class="card"><div style="font-size:42px">🧑‍💻</div><h2 id="profileLevel">Level 1 Coder</h2><p class="muted">Every experiment counts. Keep building.</p><div class="progress"><span id="levelProgress"></span></div><p class="tiny muted" id="levelText">0 / 100 XP to next level</p></div>
+ <div class="grid" style="margin-top:12px"><div class="stat"><strong id="profileXP">0</strong><span>XP EARNED</span></div><div class="stat"><strong id="profileDone">0</strong><span>LESSONS COMPLETED</span></div></div>
+ <div class="section-head"><h2>Achievements</h2></div><div id="achievements" class="grid"></div>
+ <div class="section-head"><h2>Your settings</h2></div><div class="card"><p>Progress is saved locally on this device.</p><button class="btn secondary small" onclick="exportProgress()">Export progress</button> <button class="btn secondary small" onclick="resetProgress()">Reset progress</button></div>
+</section>
+</main>
+</div>
+<nav class="bottom"><div class="nav-inner">
+ <button class="nav-btn active" data-page="home" onclick="navigate('home')"><span>⌂</span>Home</button>
+ <button class="nav-btn" data-page="learn" onclick="navigate('learn')"><span>📚</span>Learn</button>
+ <button class="nav-btn" data-page="play" onclick="navigate('play')"><span>⌘</span>Playground</button>
+ <button class="nav-btn" data-page="quests" onclick="navigate('quests')"><span>⚔</span>Quests</button>
+ <button class="nav-btn" data-page="bedrock" onclick="navigate('bedrock')"><span>⛏</span>Workshop</button>
+ <button class="nav-btn" data-page="mcguide" onclick="navigate('mcguide')"><span>📘</span>Full Guide</button>
+ <button class="nav-btn" data-page="entitylab" onclick="navigate('entitylab')"><span>🧍</span>Entity Lab</button>
+ <button class="nav-btn" data-page="profile" onclick="navigate('profile')"><span>♙</span>Profile</button>
+</div></nav>
+<script>
+const lessons = [
+{id:'js1',track:'js',title:'Meet JavaScript',time:'4 min',level:'Starter',body:'<p>JavaScript is a programming language that gives instructions to a computer. It can respond to taps, update pages, make games, and work with data.</p><div class="code">console.log("Hello, world!");</div><div class="callout">Think of <b>console.log()</b> as a way to ask JavaScript to show you a message while you experiment.</div><h2>Try this</h2><p>Open the Playground, change the message inside the quotes, and run it. You just changed a program!</p>',q:'What is JavaScript mainly used for on a web page?',opts:['To make pages interactive','To store images only','To replace the internet'],a:0,why:'JavaScript adds behaviour and interactivity to web pages.'},
+{id:'js2',track:'js',title:'Variables: remember things',time:'5 min',level:'Starter',body:'<p>Variables are named containers for values. Use <b>const</b> when you do not plan to reassign a variable, and <b>let</b> when its value will change.</p><div class="code">const game = "Minecraft";\nlet score = 0;\nscore = 10;\nconsole.log(game, score);</div><p>Strings are text. Numbers are numeric values. JavaScript can work with both.</p>',q:'Which keyword is a good default when you will not reassign a variable?',opts:['var','const','change'],a:1,why:'Use const by default; choose let when reassignment is needed.'},
+{id:'js3',track:'js',title:'Data types',time:'6 min',level:'Starter',body:'<p>Values have types. Common types include strings, numbers, booleans, undefined, null, objects, and arrays.</p><div class="code">const title = "Builder"; // string\nconst lives = 3;          // number\nconst isReady = true;     // boolean\nconst tools = ["Blockbench", "Godot"]; // array</div><p>Use <b>typeof value</b> to inspect many values.</p>',q:'What type is true?',opts:['String','Boolean','Array'],a:1,why:'true and false are boolean values.'},
+{id:'js4',track:'js',title:'Operators & comparisons',time:'6 min',level:'Starter',body:'<p>Operators let you calculate and compare values.</p><div class="code">const total = 4 + 3;\nconst isBig = total > 5;\nconsole.log(total); // 7\nconsole.log(isBig); // true</div><p>Use === for strict equality. It checks value and type.</p>',q:'What does 8 === "8" return?',opts:['true','false','8'],a:1,why:'Strict equality does not treat a number and a string as the same type.'},
+{id:'js5',track:'js',title:'Make decisions with if',time:'6 min',level:'Starter',body:'<p>Use if and else to choose which code runs.</p><div class="code">const battery = 25;\nif (battery < 20) {\n  console.log("Charge soon");\n} else {\n  console.log("Keep going");\n}</div><p>The condition inside parentheses must evaluate to true or false.</p>',q:'Which branch runs when the condition is false?',opts:['if','else','both always'],a:1,why:'The else branch runs when the if condition is false.'},
+{id:'js6',track:'js',title:'Loops: repeat work',time:'7 min',level:'Starter',body:'<p>Loops repeat instructions. A for loop is useful when you know how many times to repeat.</p><div class="code">for (let i = 1; i <= 3; i++) {\n  console.log("Round", i);\n}</div><p>Be careful that your loop condition eventually becomes false, or it may never stop.</p>',q:'What does i++ do?',opts:['Subtracts one','Adds one','Ends the program'],a:1,why:'i++ increases i by one.'},
+{id:'js7',track:'js',title:'Functions: reusable actions',time:'7 min',level:'Starter',body:'<p>A function groups instructions under a name. You can call it whenever you need that action.</p><div class="code">function greet(name) {\n  return "Hello, " + name;\n}\nconsole.log(greet("Coder"));</div><p><b>Parameters</b> receive input. <b>return</b> sends a result back.</p>',q:'What does return do?',opts:['Sends a value back','Repeats the function','Changes the function name'],a:0,why:'return provides the function result to the code that called it.'},
+{id:'js8',track:'js',title:'Arrays: lists of values',time:'7 min',level:'Starter',body:'<p>An array stores an ordered list. Positions are called indexes, and the first index is 0.</p><div class="code">const fruits = ["apple", "mango", "berry"];\nconsole.log(fruits[0]); // apple\nfruits.push("orange");</div><p>push() adds an item to the end of an array.</p>',q:'What is the index of the first array item?',opts:['1','0','-1'],a:1,why:'JavaScript arrays start counting at index 0.'},
+{id:'js9',track:'js',title:'Objects: describe things',time:'8 min',level:'Builder',body:'<p>Objects group related information using key-value pairs.</p><div class="code">const player = {\n  name: "Nova",\n  level: 4,\n  online: true\n};\nconsole.log(player.name);</div><p>Read a property with dot notation or bracket notation.</p>',q:'How do you read the name property?',opts:['player.name','player->name','player(name)'],a:0,why:"Dot notation reads an object's property."},
+{id:'js10',track:'js',title:'DOM: change a web page',time:'9 min',level:'Builder',body:'<p>The Document Object Model (DOM) represents a web page as objects JavaScript can work with.</p><div class="code">const heading = document.querySelector("h1");\nheading.textContent = "Quest complete!";</div><p>querySelector() finds the first element matching a CSS selector. textContent changes its text.</p>',q:'What does querySelector() help you do?',opts:['Find an element','Create a server','Convert JSON to a file'],a:0,why:'querySelector selects an element from the document.'},
+{id:'js11',track:'js',title:'Events: respond to taps',time:'8 min',level:'Builder',body:'<p>Events let your app react to user actions such as clicks, key presses, and form input.</p><div class="code">button.addEventListener("click", () => {\n  console.log("Button tapped!");\n});</div><p>The callback runs when the event happens.</p>',q:'Which event is commonly used for a button press?',opts:['click','paint','compile'],a:0,why:'The click event fires when a user clicks or taps an element.'},
+{id:'js12',track:'js',title:'Async JavaScript & fetch',time:'10 min',level:'Builder',body:'<p>Some tasks take time, such as loading data. Promises represent work that may finish later. async/await makes promise-based code easier to read.</p><div class="code">async function loadData() {\n  const response = await fetch("/data.json");\n  const data = await response.json();\n  console.log(data);\n}</div><p>This example needs a real reachable URL to fetch data from.</p>',q:'What does await do inside an async function?',opts:['Waits for a promise to settle','Repeats the function forever','Turns text into HTML'],a:0,why:'await pauses that async function until the promise settles.'},
+{id:'json1',track:'json',title:'Meet JSON',time:'4 min',level:'Starter',body:'<p>JSON means JavaScript Object Notation. It is a text format for storing and exchanging structured data. It is used in settings, APIs, and many game add-ons.</p><div class="code">{\n  "name": "Nova",\n  "level": 4,\n  "online": true\n}</div><p>JSON looks similar to a JavaScript object, but its syntax is stricter.</p>',q:'What is JSON commonly used for?',opts:['Structured data exchange','Drawing 3D models','Playing sound only'],a:0,why:'JSON is a lightweight text format for structured data.'},
+{id:'json2',track:'json',title:'JSON rules & syntax',time:'6 min',level:'Starter',body:'<p>JSON has strict rules: property names and strings use double quotes; values can be strings, numbers, true, false, null, objects, or arrays. No trailing commas, comments, or functions.</p><div class="code">{\n  "enabled": true,\n  "count": 3,\n  "note": null\n}</div>',q:'Which is valid JSON?',opts:['{name: "Nova"}','{"name": "Nova"}','{"name": \'Nova\'}'],a:1,why:'JSON property names and string values must use double quotes.'},
+{id:'json3',track:'json',title:'Objects & nested data',time:'7 min',level:'Starter',body:'<p>JSON objects hold key-value pairs. A value can itself be an object, creating nested data.</p><div class="code">{\n  "player": {\n    "name": "Nova",\n    "stats": {"level": 4}\n  }\n}</div><p>Nested objects help represent complex things in a clear structure.</p>',q:'In the example, what type is the value of "player"?',opts:['A nested object','A number','A boolean'],a:0,why:'The player property contains another JSON object.'},
+{id:'json4',track:'json',title:'Arrays in JSON',time:'6 min',level:'Builder',body:'<p>Arrays store ordered values inside square brackets. JSON arrays can contain values of different JSON types, including objects.</p><div class="code">{\n  "items": ["sword", "map", "key"],\n  "scores": [10, 20, 30]\n}</div>',q:'Which brackets create a JSON array?',opts:['{}','[]','()'],a:1,why:'Square brackets [] define an array.'},
+{id:'json5',track:'json',title:'Parse & stringify',time:'8 min',level:'Builder',body:'<p>JavaScript can convert JSON text into values with JSON.parse(), and convert compatible values into JSON text with JSON.stringify().</p><div class="code">const text = \'{"score":12}\';\nconst data = JSON.parse(text);\nconsole.log(data.score);\nconst backToText = JSON.stringify(data);</div><p>Parsing invalid JSON throws an error, so handle it when needed.</p>',q:'Which method converts JSON text into a JavaScript value?',opts:['JSON.stringify()','JSON.parse()','JSON.convert()'],a:1,why:'JSON.parse() reads JSON text and creates the corresponding JavaScript value.'},
+{id:'json6',track:'json',title:'Real-world JSON files',time:'9 min',level:'Builder',body:'<p>Real projects use JSON for configuration and data. For example, an app manifest can describe an add-on name, version, and identifiers.</p><div class="code">{\n  "format_version": 2,\n  "header": {\n    "name": "Example Pack",\n    "version": [1, 0, 0]\n  }\n}</div><p>Always check the exact schema required by the software consuming the file. Valid JSON does not automatically mean the data is valid for that application.</p>',q:'Does valid JSON guarantee a game add-on manifest is accepted?',opts:['Yes, always','No, it must also match the required schema','Only if it has arrays'],a:1,why:'A file can be valid JSON but still have incorrect or missing fields for its target format.'}
+];
+let state = loadState(), currentLesson = null;
+function loadState(){try{return JSON.parse(localStorage.getItem('codequest-state'))||{done:[],xp:0,streak:0,day:''}}catch(e){return {done:[],xp:0,streak:0,day:''}}}
+function save(){localStorage.setItem('codequest-state',JSON.stringify(state));renderStats()}
+function renderStats(){
+ const done=state.done.length, level=Math.floor(state.xp/100)+1, inLevel=state.xp%100;
+ ['xpTop','xpStat','profileXP'].forEach(id=>document.getElementById(id).textContent=state.xp);
+ ['doneStat','profileDone'].forEach(id=>document.getElementById(id).textContent=done);
+ document.getElementById('levelStat').textContent=level;document.getElementById('streakTop').textContent=state.streak||0;
+ document.getElementById('profileLevel').textContent='Level '+level+' Coder';document.getElementById('levelProgress').style.width=inLevel+'%';document.getElementById('levelText').textContent=inLevel+' / 100 XP to next level';
+ const js=lessons.filter(x=>x.track==='js'),jsd=js.filter(x=>state.done.includes(x.id)).length,j=lessons.filter(x=>x.track==='json'),jd=j.filter(x=>state.done.includes(x.id)).length;
+ document.getElementById('jsProgress').style.width=(jsd/js.length*100)+'%';document.getElementById('jsonProgress').style.width=(jd/j.length*100)+'%';
+ document.getElementById('jsCount').textContent=jsd+' / '+js.length+' lessons';document.getElementById('jsonCount').textContent=jd+' / '+j.length+' lessons';
+ document.getElementById('profileXP').textContent=state.xp;document.getElementById('profileDone').textContent=done;
+ document.getElementById('achievements').innerHTML=[['🌱','First steps',done>=1],['🧠','Curious mind',done>=5],['⚡','Getting faster',done>=10],['🏆','Skill explorer',done>=18]].map(a=>`<div class="card"><div style="font-size:26px">${a[0]}</div><b>${a[1]}</b><p class="tiny">${a[2]?'Unlocked':'Complete more lessons'}</p></div>`).join('');
+ const next=lessons.find(x=>!state.done.includes(x.id))||lessons[0];
+ document.getElementById('continueCard').innerHTML=`<div class="track"><div class="track-icon">${next.track==='js'?'🟨':'🧩'}</div><div style="flex:1"><h3>${next.title}</h3><p>${next.track==='js'?'JavaScript':'JSON'} · ${next.time} · ${next.level}</p></div><button class="btn small" onclick="openLesson('${next.id}')">Start →</button></div>`;
+}
+function navigate(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='learn')renderLessons();if(id==='mcguide')updateGuideProgress();if(id==='entitylab'&&window.resizeEntityLab)window.resizeEntityLab()}
+function startLearning(){const next=lessons.find(x=>!state.done.includes(x.id))||lessons[0];openLesson(next.id)}
+function renderLessons(filter='all'){const list=lessons.filter(x=>filter==='all'||x.track===filter);document.getElementById('lessonList').innerHTML=list.map((x,i)=>`<button class="lesson ${state.done.includes(x.id)?'done':''}" onclick="openLesson('${x.id}')"><div class="lesson-num">${state.done.includes(x.id)?'✓':String(lessons.indexOf(x)+1).padStart(2,'0')}</div><div class="lesson-info"><strong>${x.title}</strong><small>${x.track==='js'?'JavaScript':'JSON'} · ${x.time} · ${x.level}</small></div><span class="lock">${state.done.includes(x.id)?'★':'›'}</span></button>`).join('')}
+function filterLessons(f,el){document.querySelectorAll('#learn .tool-tab').forEach(x=>x.classList.remove('active'));el.classList.add('active');renderLessons(f)}
+function openLesson(id){currentLesson=lessons.find(x=>x.id===id);if(!currentLesson)return;navigate('lesson');const x=currentLesson;document.getElementById('lessonBody').innerHTML=`<div class="eyebrow">${x.track==='js'?'JavaScript path':'JSON path'} · ${x.level} · ${x.time}</div><h1>${x.title}</h1><p class="muted">A quick concept, a practical example, and one challenge.</p>${x.body}<div class="card" style="margin-top:20px"><span class="eyebrow">Quick check · +20 XP</span><h2>${x.q}</h2><div id="quizOptions">${x.opts.map((o,i)=>`<button class="quiz-option" onclick="answerQuiz(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div><div class="feedback" id="quizFeedback"></div><button class="btn" id="finishLesson" style="display:none" onclick="completeLesson()">Complete lesson →</button></div>`}
+function answerQuiz(i){const x=currentLesson,buttons=[...document.querySelectorAll('.quiz-option')],fb=document.getElementById('quizFeedback');buttons.forEach((b,n)=>{b.disabled=true;if(n===x.a)b.classList.add('correct');else if(n===i)b.classList.add('wrong')});fb.textContent=(i===x.a?'Correct! ✨ ':'Not quite. ') + x.why;document.getElementById('finishLesson').style.display='inline-block'}
+function completeLesson(){if(!state.done.includes(currentLesson.id)){state.done.push(currentLesson.id);state.xp+=20;save()}navigate('learn')}
+function showBedrockTab(t,el){document.querySelectorAll('#bedrock .tool-tab').forEach(x=>x.classList.remove('active'));el.classList.add('active');['json','script','workflow'].forEach(k=>document.getElementById('bedrock-'+k).style.display=k===t?'block':'none')}
+function copyCode(id){const el=document.getElementById(id);const value=el?el.textContent:'';if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(value).then(()=>alert('Copied!')).catch(()=>alert('Copy is unavailable here. Select the code and copy it manually.'))}else{alert('Select the code and copy it manually.')}}
+function showPlayTab(t,el){document.querySelectorAll('#play .tool-tab').forEach(x=>x.classList.remove('active'));el.classList.add('active');document.getElementById('jsLab').style.display=t==='js'?'block':'none';document.getElementById('jsonLab').style.display=t==='json'?'block':'none'}
+function runJS(){
+ const code=document.getElementById('jsEditor').value,out=document.getElementById('jsOutput');
+ if(code.length>100000){out.textContent='Code is over the 100 KB editor limit. Split a large project into smaller files.';return}
+ if(!window.Worker||!window.Blob){out.textContent='This browser does not support the isolated worker runner.';return}
+ const seconds=Number(document.getElementById('runtimeLimit')?.value||15);
+ const workerSource=`self.onmessage=async(e)=>{const code=e.data;const clean=(v)=>{try{return typeof v==='string'?v:JSON.stringify(v)}catch{return String(v)}};const send=(kind,args)=>postMessage({kind,text:args.map(clean).join(' ')});const console={log:(...a)=>send('log',a),info:(...a)=>send('log',a),warn:(...a)=>send('warn',a),error:(...a)=>send('error',a)};try{const runner=new Function('console','return (async()=>{\\n\\"use strict\\";\\n'+code+'\\n})()');await runner(console);postMessage({kind:'done'});}catch(err){postMessage({kind:'error',text:(err.name||'Error')+': '+(err.message||String(err))});}};`;
+ const blob=new Blob([workerSource],{type:'text/javascript'}),url=URL.createObjectURL(blob),worker=new Worker(url);let finished=false;out.textContent='Running…';
+ const timer=setTimeout(()=>{if(!finished){finished=true;worker.terminate();URL.revokeObjectURL(url);out.textContent+='\\n\\n⏱ Execution stopped after '+seconds+' seconds. Check for an endless loop or long-running task.'}},seconds*1000);
+ worker.onmessage=e=>{const d=e.data;if(d.kind==='done'){finished=true;clearTimeout(timer);worker.terminate();URL.revokeObjectURL(url);if(out.textContent==='Running…')out.textContent='✓ Finished (no output).';return}out.textContent=(out.textContent==='Running…'?'':out.textContent+'\\n')+(d.kind==='warn'?'⚠ ':d.kind==='error'?'✕ ':'')+d.text;if(d.kind==='error'){finished=true;clearTimeout(timer);worker.terminate();URL.revokeObjectURL(url)}};
+ worker.onerror=e=>{if(!finished){finished=true;clearTimeout(timer);worker.terminate();URL.revokeObjectURL(url);out.textContent='Worker error: '+e.message}};
+ worker.postMessage(code);
+}
+function resetJS(){document.getElementById('jsEditor').value='const name = "Coder";\nconst level = 1;\n\nconsole.log("Hello, " + name + "!");\nconsole.log("You are level", level);';document.getElementById('jsOutput').textContent='Your output will appear here.'}
+function checkJSON(){const out=document.getElementById('jsonOutput');try{const v=JSON.parse(document.getElementById('jsonEditor').value);out.textContent='✓ Valid JSON!\n\nRoot type: '+(Array.isArray(v)?'array':v===null?'null':typeof v)+'\n'+JSON.stringify(v,null,2)}catch(e){out.textContent='✕ Invalid JSON\n'+e.message}}
+function formatJSON(){try{const v=JSON.parse(document.getElementById('jsonEditor').value);document.getElementById('jsonEditor').value=JSON.stringify(v,null,2);document.getElementById('jsonOutput').textContent='Formatted successfully.'}catch(e){document.getElementById('jsonOutput').textContent='Cannot format: '+e.message}}
+function openProject(id){const p=document.getElementById('projectDetail');p.style.display='block';const data={
+guess:['Number guessing game','Create a random number and let a player make guesses.','1. Create a variable for the secret number.\\n2. Create a guess variable.\\n3. Use if / else if / else to compare them.\\n4. Print whether the guess is too high, too low, or correct.','const secret = 7;\\nconst guess = 5;\\n\\nif (guess === secret) {\\n  console.log("Correct!");\\n} else if (guess < secret) {\\n  console.log("Too low!");\\n} else {\\n  console.log("Too high!");\\n}'],
+profile:['Player profile card','Build a structured player profile using JSON.','1. Add a name string.\\n2. Add a level number.\\n3. Add a skills array.\\n4. Add an online boolean.\\n5. Validate it in the JSON tester.','{\\n  "name": "Nova",\\n  "level": 3,\\n  "skills": ["building", "coding"],\\n  "online": true\\n}'],
+tasks:['Task tracker','Sketch the logic for a tiny task list.','1. Store tasks in an array.\\n2. Create a function that adds a task.\\n3. Print the list.\\n4. Experiment with push() and filter().','const tasks = ["Learn variables", "Practice arrays"];\\nfunction addTask(task) {\\n  tasks.push(task);\\n}\\naddTask("Build a project");\\nconsole.log(tasks);'],
+manifest:['Add-on manifest explorer','Inspect the structure of a simplified manifest-like JSON file.','1. Identify the root object.\\n2. Find the header object.\\n3. Read the name and version.\\n4. Remember: actual add-on schemas have specific required fields.','{\\n  "format_version": 2,\\n  "header": {\\n    "name": "My Learning Pack",\\n    "version": [1, 0, 0]\\n  }\\n}']};const d=data[id];p.innerHTML=`<span class="eyebrow">Quest workshop</span><h2>${d[0]}</h2><p>${d[1]}</p><b>Mission checklist</b><div class="code">${d[2].replaceAll('\\n','\n')}</div><b>Starter code</b><div class="code">${d[3].replaceAll('\\n','\n')}</div><button class="btn small" onclick="navigate('play')">Open playground and try it</button>`;p.scrollIntoView({behavior:'smooth'})}
+function exportProgress(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='codequest-progress.json';a.click();URL.revokeObjectURL(a.href)}
+function resetProgress(){if(confirm('Reset all saved lessons and XP on this device?')){state={done:[],xp:0,streak:0,day:''};save();renderLessons();alert('Progress reset. Your next adventure starts now!')}}
+
+const guideKey='codequest-guide-v2';
+function updateGuideProgress(){const checks=[...document.querySelectorAll('.guide-check')];let saved={};try{saved=JSON.parse(localStorage.getItem(guideKey)||'{}')}catch{}checks.forEach(c=>c.checked=!!saved[c.dataset.stage]);const n=checks.filter(c=>c.checked).length;const bar=document.getElementById('guideProgress');if(bar)bar.style.width=(n/checks.length*100)+'%';const text=document.getElementById('guideProgressText');if(text)text.textContent=n+' / '+checks.length+' stages checked'}
+document.querySelectorAll('.guide-check').forEach(c=>c.addEventListener('change',()=>{const saved={};document.querySelectorAll('.guide-check').forEach(x=>saved[x.dataset.stage]=x.checked);localStorage.setItem(guideKey,JSON.stringify(saved));updateGuideProgress()}));
+const ENTITY_SAMPLE=document.getElementById('entityJSON')?.value||'';
+function resetEntityJSON(){document.getElementById('entityJSON').value=ENTITY_SAMPLE;applyEntityJSON()}
+function validateEntityJSON(){const out=document.getElementById('entityOutput');try{const d=JSON.parse(document.getElementById('entityJSON').value);if(!d['minecraft:entity'])throw new Error('Expected a minecraft:entity root object.');out.textContent='✓ Valid JSON syntax. Entity identifier: '+(d['minecraft:entity'].description?.identifier||'(not found)')+'\\nNote: syntax validation does not confirm Minecraft schema compatibility.'}catch(e){out.textContent='✕ '+e.message}}
+function applyEntityJSON(){const out=document.getElementById('entityOutput');try{const d=JSON.parse(document.getElementById('entityJSON').value),entity=d['minecraft:entity'];if(!entity)throw new Error('Missing minecraft:entity object.');const c=entity.components||{};const cfg={identifier:entity.description?.identifier||'unnamed:entity',health:c['minecraft:health']?.value??20,maxHealth:c['minecraft:health']?.max??(c['minecraft:health']?.value??20),speed:c['minecraft:movement']?.value??0.2,gravity:c['minecraft:physics']?.has_gravity!==false,scale:c['minecraft:scale']?.value??1,jump:c['minecraft:jump.static']?.jump_power??0.42,behavior:c['minecraft:behavior.random_stroll']?'wander':c['minecraft:behavior.follow_owner']?'follow':'idle'};if(window.configureEntityLab)window.configureEntityLab(cfg);out.textContent='✓ Applied '+cfg.identifier+'\\nHealth: '+cfg.health+'/'+cfg.maxHealth+' · Movement: '+cfg.speed+' · Scale: '+cfg.scale+' · Gravity: '+(cfg.gravity?'on':'off')+' · Simulated AI: '+cfg.behavior+'\\n\\nThis preview approximates selected values; it is not a Minecraft schema validator.'}catch(e){out.textContent='✕ Could not apply: '+e.message}}
+function entityAction(action){if(window.entityLabAction)window.entityLabAction(action)}
+updateGuideProgress();
+
+renderStats();renderLessons();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+<script type="module" src="/main.js"></script>
+</body></html>

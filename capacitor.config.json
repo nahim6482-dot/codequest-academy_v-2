@@ -1,0 +1,6 @@
+{
+  "appId": "com.codequest.academy",
+  "appName": "CodeQuest Academy",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
